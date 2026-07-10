@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="py-5 bg-black min-vh-100">
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col-lg-8">
+                <h1 class="fw-bold text-white mb-1">Explore <span class="text-danger">Campaigns</span></h1>
+                <p class="text-secondary mb-0">Discover and support amazing projects</p>
+            </div>
+            <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+                <a href="{% url 'projects:campaign_create' %}" class="btn btn-danger rounded-pill px-4 fw-semibold">
+                    <i class="bi bi-plus-circle me-1"></i>Start a Campaign
+                </a>
+            </div>
+        </div>
+
+        <div class="card bg-dark border-secondary rounded-4 mb-4">
+            <div class="card-body p-4">
+                <form method="get" class="row g-3">
+                    <div class="col-md-4">
+                        {{ form.query }}
+                    </div>
+                    <div class="col-md-3">
+                        {{ form.category }}
+                    </div>
+                    <div class="col-md-2">
+                        {{ form.status }}
+                    </div>
+                    <div class="col-md-2">
+                        {{ form.sort }}
+                    </div>
+                    <div class="col-md-1">
+                        <button type="submit" class="btn btn-danger rounded-3 w-100">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        {% if campaigns %}
+        <div class="row g-4">
+            {% for campaign in campaigns %}
+            <div class="col-md-6 col-lg-4">
+                {% include 'includes/campaign_card.html' %}
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <i class="bi bi-inbox text-secondary" style="font-size:4rem;"></i>
+            <h4 class="text-white mt-3">No campaigns found</h4>
+            <p class="text-secondary">Try adjusting your search or filters.</p>
+            <a href="{% url 'projects:campaign_list' %}" class="btn btn-outline-light rounded-pill">Clear Filters</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

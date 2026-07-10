@@ -1,0 +1,53 @@
+{% load static %}
+<footer class="bg-dark text-light pt-5 pb-3 mt-auto">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <h5 class="fw-bold mb-3"><i class="bi bi-heart-pulse-fill text-danger me-2"></i>GiveHope</h5>
+                <p class="text-secondary">Empowering dreams through the power of community. Join thousands of creators and backers making a difference.</p>
+                <div class="d-flex gap-3 fs-5">
+                    <a href="#" class="text-secondary hover-danger"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="text-secondary hover-danger"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#" class="text-secondary hover-danger"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="text-secondary hover-danger"><i class="bi bi-linkedin"></i></a>
+                </div>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h6 class="fw-bold mb-3">Explore</h6>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="{% url 'projects:campaign_list' %}" class="text-decoration-none text-secondary">All Campaigns</a></li>
+                    {% for cat in site_categories|slice:":4" %}
+                    <li class="mb-2"><a href="{% url 'projects:category_detail' cat.slug %}" class="text-decoration-none text-secondary">{{ cat.name }}</a></li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h6 class="fw-bold mb-3">Support</h6>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="#" class="text-decoration-none text-secondary">How It Works</a></li>
+                    <li class="mb-2"><a href="#" class="text-decoration-none text-secondary">FAQ</a></li>
+                    <li class="mb-2"><a href="#" class="text-decoration-none text-secondary">Contact</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-4">
+                <h6 class="fw-bold mb-3">Stay Updated</h6>
+                <p class="text-secondary small">Get the latest campaigns and updates.</p>
+                <form class="input-group">
+                    <input type="email" class="form-control bg-dark border-secondary text-light" placeholder="Your email">
+                    <button class="btn btn-danger" type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <hr class="border-secondary my-4">
+        <div class="row align-items-center">
+            <div class="col-md-6 text-center text-md-start">
+                <p class="text-secondary small mb-0">&copy; {% now 'Y' %} GiveHope. All rights reserved.</p>
+            </div>
+            <div class="col-md-6 text-center text-md-end">
+                <a href="#" class="text-secondary small text-decoration-none me-3">Privacy</a>
+                <a href="#" class="text-secondary small text-decoration-none me-3">Terms</a>
+                <a href="#" class="text-secondary small text-decoration-none">Cookies</a>
+            </div>
+        </div>
+    </div>
+</footer>

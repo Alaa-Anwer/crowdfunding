@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="py-5 bg-black min-vh-100">
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col-lg-8">
+                <a href="{% url 'projects:campaign_list' %}" class="text-danger text-decoration-none mb-2 d-inline-block">
+                    <i class="bi bi-arrow-left me-1"></i>Back to Campaigns
+                </a>
+                <h1 class="fw-bold text-white">{{ category.name }}</h1>
+                {% if category.description %}
+                <p class="text-secondary">{{ category.description }}</p>
+                {% endif %}
+            </div>
+        </div>
+        {% if campaigns %}
+        <div class="row g-4">
+            {% for campaign in campaigns %}
+            <div class="col-md-6 col-lg-4">
+                {% include 'includes/campaign_card.html' %}
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <i class="bi bi-folder2-open text-secondary" style="font-size:4rem;"></i>
+            <h4 class="text-white mt-3">No campaigns in this category yet</h4>
+            <p class="text-secondary">Be the first to create one!</p>
+            <a href="{% url 'projects:campaign_create' %}" class="btn btn-danger rounded-pill px-4">Start a Campaign</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

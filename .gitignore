@@ -1,0 +1,66 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environment
+venv/
+env/
+.venv/
+.env/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# OS files
+Thumbs.db
+Desktop.ini
+
+# Django generated files
+*.log
+local_settings.py
+
+# Environment variables & secrets
+.env
+.env.local
+.env.production
+.secrets
+
+# Database
+db.sqlite3
+
+# Test & coverage artifacts
+.coverage
+htmlcov/
+.coverage.*
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+pytest_cache/
+.cache
+
+# Build & packaging artifacts
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+
+# Uploaded user files (keep directory structure)
+media/avatars/
+media/campaigns/
+media/
+
+# Collected static files (keep directory structure)
+staticfiles/
+static_collected/
+
+# Playwright MCP
+.playwright-mcp/

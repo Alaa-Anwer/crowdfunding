@@ -1,0 +1,248 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+{% comment %} Hero Section {% endcomment %}
+<section class="hero-section position-relative overflow-hidden">
+    <div class="hero-bg"></div>
+    <div class="container position-relative z-1">
+        <div class="row min-vh-80 align-items-center py-5">
+            <div class="col-lg-7 text-center text-lg-start">
+                <span class="badge bg-danger bg-opacity-10 text-danger rounded-pill px-3 py-2 mb-3 fs-6 fw-normal">
+                    <i class="bi bi-megaphone-fill me-1"></i> #1 Crowdfunding Platform
+                </span>
+                <h1 class="display-3 fw-bold text-white mb-3 lh-1">
+                    Bring Your <span class="text-danger">Ideas</span> to Life
+                </h1>
+                <p class="lead text-white text-opacity-75 mb-4 fs-5">Join thousands of creators and backers who are making a difference. Start your campaign today and turn dreams into reality.</p>
+                <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
+                    <a href="{% url 'projects:campaign_create' %}" class="btn btn-danger btn-lg rounded-pill px-5 fw-semibold shadow-lg">
+                        <i class="bi bi-plus-circle me-2"></i>Start a Campaign
+                    </a>
+                    <a href="{% url 'projects:campaign_list' %}" class="btn btn-outline-light btn-lg rounded-pill px-5 fw-semibold">
+                        <i class="bi bi-search me-2"></i>Explore Campaigns
+                    </a>
+                </div>
+                <div class="d-flex flex-wrap gap-4 mt-5">
+                    <div>
+                        <h3 class="text-white fw-bold mb-0">{{ total_campaigns }}+</h3>
+                        <span class="text-white text-opacity-75">Campaigns</span>
+                    </div>
+                    <div>
+                        <h3 class="text-white fw-bold mb-0">${{ total_raised|floatformat:0 }}+</h3>
+                        <span class="text-white text-opacity-75">Raised</span>
+                    </div>
+                    <div>
+                        <h3 class="text-white fw-bold mb-0">{{ total_donors }}+</h3>
+                        <span class="text-white text-opacity-75">Donors</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5 d-none d-lg-block">
+                <div class="position-relative">
+                    <div class="floating-card bg-dark bg-opacity-75 backdrop-blur rounded-4 p-4 shadow-lg border border-light border-opacity-10">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="spinner-grow spinner-grow-sm text-success me-2"></div>
+                            <span class="text-white small">Live now</span>
+                        </div>
+                        <h5 class="text-white mb-2">Medical Emergency Fund</h5>
+                        <div class="progress mb-2" style="height:8px;">
+                            <div class="progress-bar bg-danger" style="width:78%"></div>
+                        </div>
+                        <div class="d-flex justify-content-between text-white-50 small">
+                            <span>$78,000 raised</span>
+                            <span>78% of $100k</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% comment %} Stats Bar {% endcomment %}
+<section class="bg-dark border-top border-bottom border-secondary py-4">
+    <div class="container">
+        <div class="row text-center g-3">
+            <div class="col-6 col-lg-3">
+                <div class="text-danger fs-2 fw-bold">{{ total_campaigns }}+</div>
+                <div class="text-secondary small">Active Campaigns</div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="text-danger fs-2 fw-bold">${{ total_raised|floatformat:0 }}+</div>
+                <div class="text-secondary small">Total Raised</div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="text-danger fs-2 fw-bold">{{ total_donors }}+</div>
+                <div class="text-secondary small">Total Donors</div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="text-danger fs-2 fw-bold">{{ active_campaigns }}+</div>
+                <div class="text-secondary small">Funded Projects</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% comment %} Categories {% endcomment %}
+<section class="py-5" style="background:#0f0f0f;">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold text-white">Browse by <span class="text-danger">Category</span></h2>
+            <p class="text-secondary">Find campaigns that matter to you</p>
+        </div>
+        <div class="row g-3">
+            {% for cat in categories %}
+            <div class="col-6 col-md-4 col-lg-3">
+                <a href="{% url 'projects:category_detail' cat.slug %}" class="text-decoration-none">
+                    <div class="category-card card bg-dark border-secondary h-100 rounded-4 p-4 text-center hover-lift">
+                        <div class="category-icon mx-auto mb-3">
+                            <i class="bi {{ cat.icon }} fs-2 text-danger"></i>
+                        </div>
+                        <h6 class="text-white fw-semibold mb-1">{{ cat.name }}</h6>
+                        <small class="text-secondary">{{ cat.count }} campaigns</small>
+                    </div>
+                </a>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center text-secondary py-5">
+                <i class="bi bi-folder2-open fs-1"></i>
+                <p class="mt-2">No categories yet</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% comment %} Featured Campaigns {% endcomment %}
+{% if featured_campaigns %}
+<section class="py-5 bg-black">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="fw-bold text-white mb-1">Featured <span class="text-danger">Campaigns</span></h2>
+                <p class="text-secondary mb-0">Handpicked campaigns making an impact</p>
+            </div>
+            <a href="{% url 'projects:campaign_list' %}" class="btn btn-outline-danger rounded-pill d-none d-md-inline-flex">View All</a>
+        </div>
+        <div class="row g-4">
+            {% for campaign in featured_campaigns %}
+            <div class="col-md-6 col-lg-4">
+                {% include 'includes/campaign_card.html' %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% comment %} Popular Campaigns {% endcomment %}
+<section class="py-5" style="background:#0f0f0f;">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="fw-bold text-white mb-1">Popular <span class="text-danger">Campaigns</span></h2>
+                <p class="text-secondary mb-0">Trending campaigns with most support</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            {% for campaign in popular_campaigns %}
+            <div class="col-md-6 col-lg-3">
+                {% include 'includes/campaign_card_sm.html' %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% comment %} Latest Campaigns {% endcomment %}
+<section class="py-5 bg-black">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="fw-bold text-white mb-1">Latest <span class="text-danger">Campaigns</span></h2>
+                <p class="text-secondary mb-0">Newly launched campaigns</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            {% for campaign in latest_campaigns %}
+            <div class="col-md-6 col-lg-3">
+                {% include 'includes/campaign_card_sm.html' %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% comment %} CTA Section {% endcomment %}
+<section class="py-5" style="background: linear-gradient(135deg, #dc3545 0%, #a71d2a 100%);">
+    <div class="container text-center py-4">
+        <h2 class="fw-bold text-white mb-3 display-5">Ready to Make a Difference?</h2>
+        <p class="text-white text-opacity-75 mb-4 fs-5">Join our community and start your fundraising journey today.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+            <a href="{% url 'projects:campaign_create' %}" class="btn btn-light btn-lg rounded-pill px-5 fw-bold shadow">
+                <i class="bi bi-rocket-takeoff me-2"></i>Start Your Campaign
+            </a>
+            <a href="{% url 'projects:campaign_list' %}" class="btn btn-outline-light btn-lg rounded-pill px-5 fw-semibold">
+                <i class="bi bi-eye me-2"></i>Browse Campaigns
+            </a>
+        </div>
+    </div>
+</section>
+
+{% comment %} Testimonials {% endcomment %}
+<section class="py-5 bg-black">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold text-white">What Our <span class="text-danger">Community</span> Says</h2>
+            <p class="text-secondary">Hear from creators and backers</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card bg-dark border-secondary h-100 rounded-4 p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="rounded-circle bg-danger bg-opacity-20 p-3 me-3">
+                            <i class="bi bi-person text-danger fs-4"></i>
+                        </div>
+                        <div>
+                            <h6 class="text-white mb-0">Sarah Ahmed</h6>
+                            <small class="text-secondary">Campaign Creator</small>
+                        </div>
+                    </div>
+                    <p class="text-secondary mb-0">"GiveHope helped me raise funds for my medical treatment. The platform is amazing and the community is so supportive!"</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-dark border-secondary h-100 rounded-4 p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="rounded-circle bg-danger bg-opacity-20 p-3 me-3">
+                            <i class="bi bi-person text-danger fs-4"></i>
+                        </div>
+                        <div>
+                            <h6 class="text-white mb-0">Mohamed Ali</h6>
+                            <small class="text-secondary">Backer</small>
+                        </div>
+                    </div>
+                    <p class="text-secondary mb-0">"I love supporting creative projects on GiveHope. It's easy to use and I can see exactly where my donations go."</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-dark border-secondary h-100 rounded-4 p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="rounded-circle bg-danger bg-opacity-20 p-3 me-3">
+                            <i class="bi bi-person text-danger fs-4"></i>
+                        </div>
+                        <div>
+                            <h6 class="text-white mb-0">Nour Hassan</h6>
+                            <small class="text-secondary">Entrepreneur</small>
+                        </div>
+                    </div>
+                    <p class="text-secondary mb-0">"My tech startup got funded through GiveHope. The platform's reach is incredible. Highly recommended for any creator!"</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

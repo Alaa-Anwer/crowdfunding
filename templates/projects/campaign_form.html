@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<section class="py-5 bg-black min-vh-100">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card bg-dark border-secondary rounded-4">
+                    <div class="card-body p-4 p-md-5">
+                        <h1 class="text-white fw-bold mb-2">{{ action }} Campaign</h1>
+                        <p class="text-secondary mb-4">{% if action == 'Create' %}Start your fundraising journey{% else %}Update your campaign details{% endif %}</p>
+                        <form method="post" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label class="text-white small fw-semibold mb-1">{{ form.title.label }}</label>
+                                    {{ form.title }}
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="text-white small fw-semibold mb-1">{{ form.category.label }}</label>
+                                    {{ form.category }}
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="text-white small fw-semibold mb-1">{{ form.status.label }}</label>
+                                    {{ form.status }}
+                                </div>
+                                <div class="col-12">
+                                    <label class="text-white small fw-semibold mb-1">{{ form.short_description.label }}</label>
+                                    {{ form.short_description }}
+                                </div>
+                                <div class="col-12">
+                                    <label class="text-white small fw-semibold mb-1">{{ form.full_description.label }}</label>
+                                    {{ form.full_description }}
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="text-white small fw-semibold mb-1">{{ form.target_amount.label }}</label>
+                                    {{ form.target_amount }}
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="text-white small fw-semibold mb-1">{{ form.location.label }}</label>
+                                    {{ form.location }}
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="text-white small fw-semibold mb-1">{{ form.start_date.label }}</label>
+                                    {{ form.start_date }}
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="text-white small fw-semibold mb-1">{{ form.end_date.label }}</label>
+                                    {{ form.end_date }}
+                                </div>
+                                <div class="col-12">
+                                    <label class="text-white small fw-semibold mb-1">{{ form.cover_image.label }}</label>
+                                    {% if form.instance.cover_image %}
+                                    <div class="mb-2">
+                                        <img src="{{ form.instance.cover_image.url }}" class="rounded-3" width="150" height="100" style="object-fit:cover;">
+                                    </div>
+                                    {% endif %}
+                                    {{ form.cover_image }}
+                                </div>
+                            </div>
+                            {% if form.errors %}
+                            <div class="alert alert-danger bg-dark border-danger text-danger mt-3 rounded-3">
+                                {% for field, errors in form.errors.items %}
+                                    {% for error in errors %}
+                                        <p class="mb-0 small">{{ error }}</p>
+                                    {% endfor %}
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                            <div class="d-flex gap-3 mt-4">
+                                <button type="submit" class="btn btn-danger btn-lg rounded-pill px-5 fw-semibold">
+                                    <i class="bi bi-check-circle me-2"></i>{{ action }} Campaign
+                                </button>
+                                <a href="{% if campaign %}{% url 'projects:campaign_detail' campaign.slug %}{% else %}{% url 'projects:campaign_list' %}{% endif %}" class="btn btn-outline-secondary btn-lg rounded-pill px-4">
+                                    Cancel
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
